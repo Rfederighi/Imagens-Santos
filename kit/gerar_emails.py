@@ -138,6 +138,29 @@ def chip(href,icon,txt):
 def appbtn(href,icon,txt):
     return f'<td align="center" style="padding:0 7px;"><a href="{href}" target="_blank" style="text-decoration:none;"><img src="{REPO}icones/{icon}.png" width="40" height="40" alt="{txt}" style="display:block;border:0;margin:0 auto;"><span style="display:block;padding-top:6px;font:11px {FONT};color:#c9cacd;">{txt}</span></a></td>'
 KWM=dict(preto='#141416',verm='#E8412A',lar='#F39200',ama='#F5B800')
+def kwf():
+    return ''.join(f'<td width="33%" height="4" style="background:{c};font-size:0;line-height:0;">&nbsp;</td>' for c in (KWM['verm'],KWM['lar'],KWM['ama']))
+def convite():
+    kwfaixa=kwf()
+    return f"""<!-- CONVITE KW MAR -->
+<tr><td class="p" style="padding:32px 32px 44px;"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background:{KWM['preto']};border-radius:10px;overflow:hidden;">
+<tr><td><table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0"><tr>{kwfaixa}</tr></table></td></tr>
+<tr><td style="padding:28px 28px 30px;">
+<div style="font:bold 12px {FONT};letter-spacing:2px;color:{KWM['ama']};padding-bottom:10px;">KW MAR IMÓVEIS</div>
+<div style="font:bold 21px/1.3 {FONT};color:#ffffff;padding-bottom:10px;">Pensando em morar, investir ou vender perto da praia?</div>
+<div style="font:15px/1.6 {FONT};color:#d9dadc;">A gente acompanha a orla quadra a quadra e pode ajudar no que você precisar.</div>
+<table role="presentation" cellpadding="0" cellspacing="0" border="0" style="margin-top:22px;"><tr><td style="background:{KWM['verm']};border-radius:6px;"><a href="{F['LINK_CONTATO']}" target="_blank" style="display:inline-block;padding:14px 28px;font:bold 15px {FONT};color:#ffffff;text-decoration:none;">Quero conversar com a KW Mar</a></td></tr></table>
+</td></tr></table></td></tr>
+"""
+def rodape(cred):
+    return f"""<!-- RODAPÉ KW MAR -->
+<tr><td style="background:#1c1d21;padding:34px 36px 6px;" class="p" align="center"><img src="{F['LOGO']}" width="140" height="48" alt="KW Mar Imóveis" style="display:block;border:0;margin:0 auto;color:#ffffff;font:bold 16px {FONT};"></td></tr>
+<tr><td style="background:#1c1d21;padding:22px 36px 8px;" align="center"><table role="presentation" cellpadding="0" cellspacing="0" border="0"><tr>{appbtn(F['INSTAGRAM'],'instagram','Instagram')}{appbtn(F['SITE'],'site','Site')}{appbtn(F['WHATSAPP'],'whatsapp','WhatsApp')}</tr></table></td></tr>
+<tr><td style="background:#1c1d21;padding:22px 44px 26px;font:14px/1.6 {FONT};color:#d9dadc;" class="p" align="center">Conhece alguém que está pensando em morar perto do mar? Responda este e-mail com o contato. A gente cuida com o mesmo carinho.</td></tr>
+<tr><td style="background:#1c1d21;padding:0 36px;" class="p"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0"><tr><td height="2" style="background:#CE011F;font-size:0;line-height:0;">&nbsp;</td></tr></table></td></tr>
+<tr><td style="background:#1c1d21;padding:30px 36px 30px;font:10px/1.6 {FONT};color:#85878c;" class="p" align="center">KW Mar Imóveis · Keller Williams. Cada escritório Keller Williams tem administração própria e independente.<br>
+Você recebe este e-mail porque tem relacionamento com a KW Mar. <a href="{F['DESCADASTRO']}" style="color:#85878c;">Não quero mais receber</a>.<br>{e(cred)}.</td></tr>
+</table></td></tr></table></body></html>"""
 def email(x):
     c1,c2,c3,c4=x['cores']; ink=x.get('ink','#ffffff'); lab=c1 if ink=='#ffffff' else c2
     selo=f"CANAL {x['canal']}" if x['canal'] else "A CIDADE"
@@ -177,25 +200,101 @@ def email(x):
 <!-- O QUE FAZER -->
 <tr><td class="p" style="padding:36px 36px 8px;font:bold 13px {FONT};letter-spacing:2px;color:{lab};">O QUE FAZER {loc}</td></tr>
 <tr><td class="p" style="padding:14px 36px 12px;"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">{itens}</table></td></tr>
-<!-- CONVITE KW MAR -->
-<tr><td class="p" style="padding:32px 32px 44px;"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background:{KWM['preto']};border-radius:10px;overflow:hidden;">
-<tr><td><table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0"><tr>{kwfaixa}</tr></table></td></tr>
-<tr><td style="padding:28px 28px 30px;">
-<div style="font:bold 12px {FONT};letter-spacing:2px;color:{KWM['ama']};padding-bottom:10px;">KW MAR IMÓVEIS</div>
-<div style="font:bold 21px/1.3 {FONT};color:#ffffff;padding-bottom:10px;">Pensando em morar, investir ou vender perto da praia?</div>
-<div style="font:15px/1.6 {FONT};color:#d9dadc;">A gente acompanha a orla quadra a quadra e pode ajudar no que você precisar.</div>
-<table role="presentation" cellpadding="0" cellspacing="0" border="0" style="margin-top:22px;"><tr><td style="background:{KWM['verm']};border-radius:6px;"><a href="{F['LINK_CONTATO']}" target="_blank" style="display:inline-block;padding:14px 28px;font:bold 15px {FONT};color:#ffffff;text-decoration:none;">Quero conversar com a KW Mar</a></td></tr></table>
-</td></tr></table></td></tr>
-<!-- RODAPÉ KW MAR -->
-<tr><td style="background:#1c1d21;padding:34px 36px 6px;" class="p" align="center"><img src="{F['LOGO']}" width="140" height="48" alt="KW Mar Imóveis" style="display:block;border:0;margin:0 auto;color:#ffffff;font:bold 16px {FONT};"></td></tr>
-<tr><td style="background:#1c1d21;padding:22px 36px 8px;" align="center"><table role="presentation" cellpadding="0" cellspacing="0" border="0"><tr>{appbtn(F['INSTAGRAM'],'instagram','Instagram')}{appbtn(F['SITE'],'site','Site')}{appbtn(F['WHATSAPP'],'whatsapp','WhatsApp')}</tr></table></td></tr>
-<tr><td style="background:#1c1d21;padding:22px 44px 26px;font:14px/1.6 {FONT};color:#d9dadc;" class="p" align="center">Conhece alguém que está pensando em morar perto do mar? Responda este e-mail com o contato. A gente cuida com o mesmo carinho.</td></tr>
-<tr><td style="background:#1c1d21;padding:0 36px;" class="p"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0"><tr><td height="2" style="background:#CE011F;font-size:0;line-height:0;">&nbsp;</td></tr></table></td></tr>
-<tr><td style="background:#1c1d21;padding:30px 36px 30px;font:10px/1.6 {FONT};color:#85878c;" class="p" align="center">KW Mar Imóveis · Keller Williams. Cada escritório Keller Williams tem administração própria e independente.<br>
-Você recebe este e-mail porque tem relacionamento com a KW Mar. <a href="{F['DESCADASTRO']}" style="color:#85878c;">Não quero mais receber</a>.<br>{e(x['cred'])}.</td></tr>
-</table></td></tr></table></body></html>"""
+{convite()}
+{rodape(x['cred'])}"""
 for x in E:
     open(os.path.join(D,x['arq']+'.html'),'w',encoding='utf-8').write(email(x))
-idx=''.join(f'<tr><td>{x["arq"]}.html</td><td>{"Canal "+str(x["canal"]) if x["canal"] else "Cidade"}</td><td>{e(x["assunto"])}</td><td>{e(x["pre"])}</td></tr>' for x in E)
-open(os.path.join(D,'assuntos.html'),'w',encoding='utf-8').write(f'<meta charset="utf-8"><table border="1" cellpadding="6" style="border-collapse:collapse;font:14px Arial"><tr><th>Arquivo</th><th>Canal</th><th>Assunto</th><th>Pré-cabeçalho</th></tr>{idx}</table>')
-print('ok',len(E))
+
+# ---------- E-mails institucionais do SmartPlan de 12 meses (abertura, proposta de valor, fechamento) ----------
+from urllib.parse import quote
+def wa(txt): return F['WHATSAPP']+'?text='+quote(txt)
+INST=[
+ dict(arq='abertura-kw-mar', selo='KW MAR IMÓVEIS', serie='Bairros de Santos · abertura', nome='Prazer, KW Mar', apelo='Do José Menino à Ponta da Praia, um bairro por mês',
+  assunto='Um e-mail por mês sobre a orla de Santos', pre='O que você vai receber da KW Mar nos próximos meses.',
+  foto='jose-menino-capa.jpg', alt='Ilha Urubuqueçaba, José Menino',
+  ctx=['A KW Mar Imóveis é uma equipe da Keller Williams em Santos. A Keller Williams nasceu em 1983, em Austin, no Texas. Aqui, a gente trabalha a orla da cidade quadra a quadra: quem mora, quem quer morar e quem pensa em vender.',
+       'Nos próximos meses, você vai receber um e-mail por mês. Cada um apresenta um bairro da orla, na ordem dos canais, com a história do nome, o que fazer por lá e o link para chegar. Sem lista de imóveis no meio.'],
+  lista_tit='O QUE VEM POR AÍ', lista=True, cta=True,
+  cred='Foto: Fpa1981 (CC BY-SA 4.0), Wikimedia Commons'),
+ dict(arq='proposta-de-valor', selo='KW MAR IMÓVEIS', serie='Comprar ou vender na orla', nome='Comprar ou vender na orla', apelo='O que a KW Mar faz por você, por escrito',
+  assunto='O que a gente faz quando você decide vender', pre='E quando você decide comprar. Os compromissos da KW Mar.',
+  foto='aparecida-capa.jpg', alt='Praia da Aparecida',
+  ctx=['Comprar ou vender um imóvel é uma das maiores decisões financeiras da vida. Antes de falar de preço, a pergunta que importa é outra: dá para confiar em quem vai cuidar disso?',
+       'Por isso a gente deixa por escrito o que faz em cada caso. Escolha o seu lado e fale direto com a equipe pelo WhatsApp.'],
+  lados=[('SE VOCÊ VAI VENDER','Sou vendedor','Olá, KW Mar! Quero vender meu imóvel e gostaria de conversar.',[
+            ('Preço com base no seu bairro','A gente analisa os imóveis à venda e os vendidos perto do seu, para que o preço atraia as melhores propostas.'),
+            ('Divulgação para o comprador certo','Fotos profissionais e anúncios segmentados, para que o maior número de compradores certos veja o seu imóvel.'),
+            ('Negociação feita por nós','Cada proposta passa pela nossa mão, para que você feche com o melhor preço e as melhores condições.'),
+            ('Retorno toda semana','No mesmo dia da semana, você recebe o que aconteceu, para não precisar perguntar.')]),
+         ('SE VOCÊ VAI COMPRAR','Sou comprador','Olá, KW Mar! Estou procurando um imóvel em Santos e gostaria de conversar.',[
+            ('Primeiro a sua rotina','Trabalho, escola, praia, carro ou bicicleta: a gente entende o seu dia antes de marcar visita, para que você só veja o que faz sentido.'),
+            ('O bairro além do apartamento','Quadra, comércio, distância da praia e do canal, para que você escolha o lugar, e não só a planta.'),
+            ('Negociação a seu favor','A gente negocia por você, para que você pague o preço justo.'),
+            ('Do contrato à chave','Acompanhamos a documentação até a entrega, para que o contrato não traga surpresas.')])],
+  cta=False, cred='Foto: Emilio Pechini (CC BY 2.0), Wikimedia Commons'),
+ dict(arq='fechamento', selo='KW MAR IMÓVEIS', serie='Bairros de Santos · fechamento', nome='Do Canal 1 ao Canal 7', apelo='Um ano inteiro de orla',
+  assunto='Qual bairro da orla foi o seu favorito?', pre='O último e-mail da série dos bairros de Santos.',
+  foto='santos-2.jpg', alt='Encontro do canal com a praia, Santos',
+  ctx=['Em um ano, a gente percorreu a orla inteira: os 5.335 metros de jardim, os sete bairros e os canais que separam um do outro. Do Orquidário do José Menino aos navios que entram no porto pela Ponta da Praia.',
+       'A série termina aqui, mas a KW Mar continua por perto. E fica uma pergunta: qual bairro foi o seu favorito? Responda este e-mail. A gente lê todas as respostas.'],
+  lista_tit='RELEMBRE A SÉRIE', lista=True, cta=True,
+  cred='Foto: EduardoMoraes1970 (CC BY-SA 4.0), Wikimedia Commons'),
+]
+def lista_bairros():
+    r=''
+    for x in E:
+        c1=x['cores'][0]; ink=x.get('ink','#ffffff'); n=str(x['canal']) if x['canal'] else 'S'
+        r+=f'''<tr><td valign="middle" width="48" style="padding:0 0 14px 0;"><table role="presentation" cellpadding="0" cellspacing="0" border="0"><tr><td width="32" height="32" align="center" valign="middle" style="background:{c1};border-radius:16px;color:{ink};font:bold 14px {FONT};">{n}</td></tr></table></td>
+<td valign="middle" style="padding:0 0 14px 0;font:15px/1.4 {FONT};color:#33363b;"><strong style="color:#141416;">{e(x['nome'])}</strong> &nbsp;<span style="color:#6b6e75;">{e(x['apelo'])}</span></td></tr>'''
+    return r
+def lado(tit,btn,txt,itens,cor,tinta):
+    r=''
+    for i,(t,d) in enumerate(itens):
+        r+=f'''<tr><td valign="top" width="48" style="padding:0 0 18px 0;"><table role="presentation" cellpadding="0" cellspacing="0" border="0"><tr><td width="32" height="32" align="center" valign="middle" style="background:{cor};border-radius:16px;color:{tinta};font:bold 14px {FONT};">{i+1}</td></tr></table></td>
+<td valign="top" style="padding:0 0 18px 0;"><div style="font:bold 16px/1.35 {FONT};color:#141416;padding:5px 0 4px;">{e(t)}</div><div style="font:15px/1.55 {FONT};color:#33363b;">{e(d)}</div></td></tr>'''
+    return f'''<tr><td class="p" style="padding:36px 36px 8px;font:bold 13px {FONT};letter-spacing:2px;color:{KWM['verm']};">{tit}</td></tr>
+<tr><td class="p" style="padding:14px 36px 4px;"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">{r}</table></td></tr>
+<tr><td class="p" style="padding:4px 36px 8px 84px;"><table role="presentation" cellpadding="0" cellspacing="0" border="0"><tr><td style="background:{cor};border-radius:6px;"><a href="{wa(txt)}" target="_blank" style="display:inline-block;padding:13px 26px;font:bold 15px {FONT};color:{tinta};text-decoration:none;"><img src="{REPO}icones/whatsapp.png" width="18" height="18" alt="" style="vertical-align:middle;border:0;margin-right:8px;">{btn}</a></td></tr></table></td></tr>'''
+def email_inst(y):
+    kwfaixa=kwf()
+    meio=''
+    if y.get('lista'):
+        meio+=f'''<tr><td class="p" style="padding:36px 36px 8px;font:bold 13px {FONT};letter-spacing:2px;color:{KWM['verm']};">{y['lista_tit']}</td></tr>
+<tr><td class="p" style="padding:14px 36px 8px;"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">{lista_bairros()}</table></td></tr>'''
+    if y.get('lados'):
+        (t1,b1,w1,i1),(t2,b2,w2,i2)=y['lados']
+        meio+=lado(t1,b1,w1,i1,KWM['verm'],'#ffffff')
+        meio+=f'<tr><td class="p" style="padding:24px 36px 0;"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0"><tr><td height="1" style="background:#eeeff1;font-size:0;line-height:0;">&nbsp;</td></tr></table></td></tr>'
+        meio+=lado(t2,b2,w2,i2,KWM['lar'],'#141416')
+        meio+='<tr><td style="padding:0 0 36px;font-size:0;line-height:0;">&nbsp;</td></tr>'
+    return f"""<!doctype html>
+<html lang="pt-BR" xmlns="http://www.w3.org/1999/xhtml"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="x-apple-disable-message-reformatting">
+<title>{e(y['assunto'])}</title>
+<style>@media (max-width:620px){{.w{{width:100%!important}}.p{{padding-left:22px!important;padding-right:22px!important}}.h1{{font-size:34px!important}}}}</style></head>
+<body style="margin:0;padding:0;background:#F3EFE8;">
+<div style="display:none;max-height:0;overflow:hidden;opacity:0;">{e(y['pre'])}&#8199;&#65279;&#847;&#8199;&#65279;&#847;</div>
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background:#F3EFE8;"><tr><td align="center" style="padding:28px 10px;">
+<table role="presentation" class="w" width="600" cellpadding="0" cellspacing="0" border="0" style="width:600px;max-width:600px;background:#ffffff;">
+<tr><td style="padding:16px 36px;background:#ffffff;font:bold 11px {FONT};letter-spacing:2px;color:{KWM['verm']};" class="p">{y['serie'].upper()}</td></tr>
+<tr><td><img src="{RAW}{y['foto']}" width="600" height="338" alt="{e(y['alt'])}" style="display:block;width:100%;max-width:600px;height:auto;border:0;"></td></tr>
+<tr><td style="background:{KWM['preto']};padding:30px 36px 32px;" class="p">
+<div style="font:bold 12px {FONT};letter-spacing:3px;color:{KWM['ama']};">{y['selo']}</div>
+<div class="h1" style="font:900 40px/1.08 {FONT};color:#ffffff;margin:8px 0 10px;">{e(y['nome'])}</div>
+<div style="font:18px/1.4 {FONT};color:#e6e6e8;">{e(y['apelo'])}</div></td></tr>
+<tr><td><table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0"><tr>{kwfaixa}</tr></table></td></tr>
+<tr><td class="p" style="padding:40px 36px 4px;font:16px/1.65 {FONT};color:#33363b;">
+<p style="margin:0 0 18px;">Olá, {F['NOME']},</p>
+<p style="margin:0 0 18px;">{e(y['ctx'][0])}</p>
+<p style="margin:0;">{e(y['ctx'][1])}</p></td></tr>
+{meio}
+{convite() if y.get('cta') else ''}
+{rodape(y['cred'])}"""
+for y in INST:
+    open(os.path.join(D,y['arq']+'.html'),'w',encoding='utf-8').write(email_inst(y))
+
+# Calendário do SmartPlan de 12 meses (36 Toques, Tag 7): 1 e-mail por mês
+CAL=['abertura-kw-mar','00-santos','01-jose-menino','02-pompeia','proposta-de-valor','03-gonzaga','04-boqueirao','05-embare','proposta-de-valor','06-aparecida','07-ponta-da-praia','fechamento']
+todos={x['arq']:x for x in E+INST}
+idx=''.join(f'<tr><td>Mês {i+1}</td><td>{k}.html</td><td>{e(todos[k]["assunto"])}</td><td>{e(todos[k]["pre"])}</td></tr>' for i,k in enumerate(CAL))
+open(os.path.join(D,'assuntos.html'),'w',encoding='utf-8').write(f'<meta charset="utf-8"><h3 style="font:bold 16px Arial">SmartPlan KW Mar: 12 meses, 1 e-mail por mês</h3><table border="1" cellpadding="6" style="border-collapse:collapse;font:14px Arial"><tr><th>Mês</th><th>Arquivo</th><th>Assunto</th><th>Pré-cabeçalho</th></tr>{idx}</table><p style="font:13px Arial">A proposta de valor entra 2 vezes (meses 5 e 9). Na 2ª vez, trocar o assunto para: "Vender ou comprar perto da praia: como a gente faz".</p>')
+print('ok',len(E)+len(INST))

@@ -24,7 +24,29 @@ Este arquivo reúne o histórico e todas as decisões do projeto dos e-mails dos
   3. Os 7 bairros, cada um no seu mês
   4. Proposta de valor da KW Mar, com 2 botões ("sou comprador" e "sou vendedor"), usada umas 2 vezes entre os bairros
   5. 1 e-mail de fechamento
-- **Ainda faltam:** abertura, proposta de valor e fechamento. Os 8 e-mails de Santos e dos bairros estão prontos.
+- **Status (01/12/2026):** os 12 meses estão prontos, com 11 HTMLs (a proposta de valor é usada 2 vezes).
+- **Calendário:**
+
+| Mês | E-mail |
+|---|---|
+| 1 | Abertura |
+| 2 | Santos |
+| 3 | José Menino |
+| 4 | Pompéia |
+| 5 | Proposta de valor |
+| 6 | Gonzaga |
+| 7 | Boqueirão |
+| 8 | Embaré |
+| 9 | Proposta de valor (com outro assunto) |
+| 10 | Aparecida |
+| 11 | Ponta da Praia |
+| 12 | Fechamento |
+
+- **E-mails institucionais (abertura, proposta de valor, fechamento):**
+  - A faixa de título é preta (#141416) com o selo amarelo "KW MAR IMÓVEIS", em vez da cor do bairro.
+  - O fundo da página é areia (#F3EFE8).
+  - A abertura e o fechamento listam os 8 e-mails da série, cada um com o círculo na cor do bairro.
+  - A proposta de valor segue o modelo do BT120 (Sessão 3), "Eu vou... para que você...". São 4 compromissos para quem vende e 4 para quem compra, e cada lado tem um botão que abre o WhatsApp com a mensagem pronta ("Sou vendedor" e "Sou comprador").
 - **Objetivo de cada e-mail:** ser útil e local (o que fazer no bairro), manter a KW Mar presente e abrir conversa com um CTA leve. Não é um e-mail de vender imóvel.
 
 ## 3. Ordem e numeração
