@@ -1,5 +1,7 @@
 # Kit de contexto: e-mails dos bairros de Santos (KW Mar)
 
+SmartPlan de 12 meses da KW Mar Imóveis: histórico, regras e prompt para continuar em qualquer IA. Versão de 02/12/2026.
+
 Este arquivo reúne o histórico e todas as decisões do projeto dos e-mails dos bairros, para você continuar em qualquer IA (ChatGPT, Claude) e chegar no mesmo formato. Cole este arquivo inteiro no começo da conversa e use o prompt da seção 10.
 
 ## 1. Histórico da construção (27/11/2026)
@@ -24,7 +26,7 @@ Este arquivo reúne o histórico e todas as decisões do projeto dos e-mails dos
   3. Os 7 bairros, cada um no seu mês
   4. Proposta de valor da KW Mar, com 2 botões ("sou comprador" e "sou vendedor"), usada umas 2 vezes entre os bairros
   5. 1 e-mail de fechamento
-- **Status (01/12/2026):** os 12 meses estão prontos, com 11 HTMLs (a proposta de valor é usada 2 vezes).
+- **Status (02/12/2026):** 10 e-mails prontos (abertura, Santos, 7 bairros e fechamento). A **proposta de valor está em espera**: a KW Mar tem uma proposta própria, diferente da padrão KW, e ela será escrita a partir do que o Alex mandar.
 - **Calendário:**
 
 | Mês | E-mail |
@@ -33,11 +35,11 @@ Este arquivo reúne o histórico e todas as decisões do projeto dos e-mails dos
 | 2 | Santos |
 | 3 | José Menino |
 | 4 | Pompéia |
-| 5 | Proposta de valor |
+| 5 | Proposta de valor (em espera) |
 | 6 | Gonzaga |
 | 7 | Boqueirão |
 | 8 | Embaré |
-| 9 | Proposta de valor (com outro assunto) |
+| 9 | Proposta de valor, 2ª vez (em espera) |
 | 10 | Aparecida |
 | 11 | Ponta da Praia |
 | 12 | Fechamento |
@@ -46,7 +48,7 @@ Este arquivo reúne o histórico e todas as decisões do projeto dos e-mails dos
   - A faixa de título é preta (#141416) com o selo amarelo "KW MAR IMÓVEIS", em vez da cor do bairro.
   - O fundo da página é areia (#F3EFE8).
   - A abertura e o fechamento listam os 8 e-mails da série, cada um com o círculo na cor do bairro.
-  - A proposta de valor segue o modelo do BT120 (Sessão 3), "Eu vou... para que você...". São 4 compromissos para quem vende e 4 para quem compra, e cada lado tem um botão que abre o WhatsApp com a mensagem pronta ("Sou vendedor" e "Sou comprador").
+  - A proposta de valor terá 2 botões, "Sou vendedor" e "Sou comprador", que abrem o WhatsApp da KW Mar com a mensagem pronta (wa.me/5513981131010?text=...). O texto sai da proposta própria da KW Mar, não do modelo padrão.
 - **Objetivo de cada e-mail:** ser útil e local (o que fazer no bairro), manter a KW Mar presente e abrir conversa com um CTA leve. Não é um e-mail de vender imóvel.
 
 ## 3. Ordem e numeração
@@ -147,13 +149,13 @@ Gonzaga usa tinta azul-marinho porque branco sobre mostarda não dá leitura.
 
 ## 10. Prompt para colar no ChatGPT
 
-> Você vai criar e-mails HTML para o SmartPlan de 12 meses da KW Mar Imóveis (Keller Williams, Santos). Siga à risca o kit de contexto acima: estrutura da seção 5, layout da seção 6, links da seção 7, regras de texto da seção 8 e LGPD da seção 9. Use as imagens do repositório https://github.com/Rfederighi/Imagens-Santos (URLs raw.githubusercontent.com/rfederighi/imagens-santos/main/...). Use o arquivo gerar_emails.py como modelo de código: ele gera os 8 e-mails a partir de uma lista de dados por bairro. Agora crie [o e-mail de abertura e apresentação da KW Mar / o e-mail de proposta de valor com os botões "Sou comprador" e "Sou vendedor" / o e-mail de fechamento], com a mesma identidade do rodapé e do convite KW Mar. Antes de escrever o HTML, me mostre assunto, pré-cabeçalho e texto para eu aprovar.
+> Você vai criar e-mails HTML para o SmartPlan de 12 meses da KW Mar Imóveis (Keller Williams, Santos). Siga à risca o kit de contexto acima: estrutura da seção 5, layout da seção 6, links da seção 7, regras de texto da seção 8 e LGPD da seção 9. Use as imagens do repositório https://github.com/Rfederighi/Imagens-Santos (URLs raw.githubusercontent.com/rfederighi/imagens-santos/main/...). Use o arquivo gerar_emails.py como modelo de código: ele gera os 8 e-mails a partir de uma lista de dados por bairro. Agora crie [o e-mail de proposta de valor, com os botões "Sou comprador" e "Sou vendedor", usando a proposta de valor da KW Mar que vou colar abaixo / um novo e-mail da série], com a mesma identidade dos e-mails institucionais (faixa preta, selo amarelo KW MAR IMÓVEIS, rodapé e convite KW Mar). Antes de escrever o HTML, me mostre assunto, pré-cabeçalho e texto para eu aprovar.
 
 ## 11. Arquivos
 
 | Arquivo | O que é |
 |---|---|
-| emails-bairros-santos-kw-mar.zip | Os 8 HTMLs prontos, mais a lista de assuntos |
-| gerar_emails.py | Gerador dos 8 e-mails em Python (dados e template). Rodar com: python3 gerar_emails.py |
+| E-mails SmartPlan 12 meses KW Mar.zip | Os 10 HTMLs prontos, mais o calendário dos 12 meses (assuntos.html) |
+| gerar_emails.py | Gerador dos e-mails em Python (dados e template). Rodar com: python3 gerar_emails.py |
 | previa/*.jpg | Imagem de cada e-mail, para revisão |
 | Repositório Imagens-Santos | fotos/padrao (16:9 com legenda), logos/, icones/ e scripts/legendas.py (padroniza e escreve as legendas) |
